@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faouzia El Amrani — Psychologue Clinicienne</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2e4a;
+    --blue: #2d6a9f;
+    --blue-light: #5b9ec9;
+    --blue-pale: #ddeef8;
+    --pink: #f7d6df;
+    --pink-deep: #e8a0b4;
+    --cream: #faf8f5;
+    --white: #ffffff;
+    --text: #2a2a2a;
+    --text-muted: #6b7280;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,106,159,0.08);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(26,46,74,0.08); }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    transition: background 0.25s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--navy) !important; transform: translateY(-1px); }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 70% at 70% 50%, var(--blue-pale) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 20% 80%, var(--pink) 0%, transparent 60%);
+  }
+  .hero-left { position: relative; z-index: 1; animation: fadeUp 0.9s ease both; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--pink);
+    color: var(--blue);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.8rem;
+    font-weight: 500;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--pink-deep); border-radius: 50%; }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  h1 em { font-style: italic; color: var(--blue); }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-weight: 400;
+    color: var(--blue-light);
+    letter-spacing: 0.04em;
+    margin-bottom: 1.8rem;
+    font-style: italic;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 6px 20px rgba(45,106,159,0.25);
+  }
+  .btn-primary:hover { background: var(--navy); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(45,106,159,0.35); }
+  .btn-secondary {
+    border: 1.5px solid var(--blue-light);
+    color: var(--blue);
+    padding: 0.85rem 2rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { background: var(--blue-pale); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(45,106,159,0.12);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.06em; margin-top: 0.3rem; text-transform: uppercase; }
+
+  /* Hero right – brain illustration */
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    animation: fadeUp 1.1s ease 0.2s both;
+  }
+  .brain-wrap {
+    position: relative;
+    width: min(420px, 90vw);
+    height: min(420px, 90vw);
+  }
+  .brain-ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(45,106,159,0.15);
+    animation: spinSlow 20s linear infinite;
+  }
+  .brain-ring:nth-child(2) { inset: 24px; border-color: rgba(232,160,180,0.2); animation-duration: 30s; animation-direction: reverse; }
+  .brain-ring:nth-child(3) { inset: 48px; border-color: rgba(45,106,159,0.1); animation-duration: 14s; }
+  .brain-svg-container {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brain-glow {
+    position: absolute;
+    width: 55%; height: 55%;
+    background: radial-gradient(circle, rgba(45,106,159,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 7rem 5%; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .section-tag::before { content: '—  '; }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  h2 em { font-style: italic; color: var(--blue); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--cream);
+    border-radius: 2rem;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: var(--pink);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  .about-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -30px;
+    width: 100px; height: 100px;
+    background: var(--blue-pale);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  .about-card-inner { position: relative; z-index: 1; }
+  .about-icon { margin-bottom: 1.2rem; }
+  .about-card-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+  .about-card-text { font-size: 0.92rem; line-height: 1.7; color: var(--text-muted); }
+  .credentials {
+    display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.5rem;
+  }
+  .cred-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.85rem; color: var(--text);
+  }
+  .cred-dot { width: 8px; height: 8px; background: var(--pink-deep); border-radius: 50%; flex-shrink: 0; }
+  .about-text p { font-size: 1rem; line-height: 1.85; color: var(--text-muted); margin-bottom: 1.2rem; }
+  .about-text p:first-of-type { font-size: 1.05rem; color: var(--text); }
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .value-chip {
+    background: var(--blue-pale);
+    padding: 0.6rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--blue);
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--cream); }
+  .services-header { text-align: center; max-width: 560px; margin: 0 auto 4rem; }
+  .services-header p { font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-top: 1rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(45,106,159,0.08);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-light), var(--pink-deep));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,46,74,0.1); border-color: rgba(45,106,159,0.18); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 56px; height: 56px;
+    border-radius: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+  }
+  .service-icon.blue { background: var(--blue-pale); }
+  .service-icon.pink { background: var(--pink); }
+  .service-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+  }
+  .service-desc { font-size: 0.88rem; line-height: 1.7; color: var(--text-muted); }
+  .service-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .service-tag {
+    font-size: 0.72rem;
+    color: var(--blue);
+    background: var(--blue-pale);
+    padding: 0.25rem 0.65rem;
+    border-radius: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── APPROACH ── */
+  #approach {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  #approach::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(91,158,201,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  #approach::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(247,214,223,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .approach-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+  #approach .section-tag { color: var(--pink-deep); }
+  #approach h2 { color: var(--white); }
+  #approach h2 em { color: var(--blue-light); }
+  .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3.5rem; }
+  .approach-left p { font-size: 1rem; line-height: 1.85; color: rgba(255,255,255,0.65); margin-bottom: 1.2rem; }
+  .approach-quote {
+    border-left: 3px solid var(--pink-deep);
+    padding-left: 1.5rem;
+    margin-top: 2rem;
+  }
+  .approach-quote p {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.85) !important;
+    line-height: 1.6;
+  }
+  .approach-steps { display: flex; flex-direction: column; gap: 1.5rem; }
+  .step-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    padding: 1.4rem 1.5rem;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .step-item:hover { background: rgba(255,255,255,0.07); border-color: rgba(91,158,201,0.3); }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: rgba(91,158,201,0.35);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 2.2rem;
+  }
+  .step-content h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+  }
+  .step-content p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-wrapper { max-width: 1100px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3.5rem; }
+  .contact-info p { font-size: 1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 2rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: center;
+    padding: 1.2rem 1.4rem;
+    background: var(--cream);
+    border-radius: 1rem;
+    border: 1px solid rgba(45,106,159,0.08);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .contact-item:hover { border-color: var(--blue-light); transform: translateX(4px); }
+  .contact-item-icon {
+    width: 42px; height: 42px;
+    background: var(--blue-pale);
+    border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+  .contact-item-text small { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.2rem; }
+  .contact-item-text strong { font-size: 0.9rem; color: var(--navy); font-weight: 500; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 500; }
+  input, textarea, select {
+    background: var(--cream);
+    border: 1.5px solid rgba(45,106,159,0.12);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    color: var(--text);
+    transition: border-color 0.25s, box-shadow 0.25s;
+    outline: none;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(91,158,201,0.15);
+    background: var(--white);
+  }
+  textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    color: #fff;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 2rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 6px 20px rgba(45,106,159,0.25);
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(45,106,159,0.35); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 2.5rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+  .footer-logo { font-family: var(--serif); font-size: 1.1rem; color: rgba(255,255,255,0.8); }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--blue-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; text-align: center; padding-top: 6rem; }
+    .hero-desc { margin: 0 auto 2.5rem; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-right { display: none; }
+    .about-grid, .approach-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      position: fixed; inset: 0; top: 60px;
+      background: rgba(250,248,245,0.97);
+      backdrop-filter: blur(16px);
+      padding: 2rem 5%;
+      z-index: 99;
+    }
+    .nav-links.open a { font-size: 1.1rem; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 5rem 4%; }
+    .values-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Faouzia El Amrani</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#approach">Approche</a></li>
+    <li><a href="#contact" class="nav-cta">Rendez-vous</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="hero-badge">Cabinet de Psychologie · Casablanca</div>
+    <h1>Faouzia<br><em>El Amrani</em></h1>
+    <p class="hero-title">Psychologue Clinicienne &amp; Psychothérapeute</p>
+    <p class="hero-desc">Un espace bienveillant et confidentiel pour explorer votre monde intérieur, surmonter vos difficultés et retrouver un équilibre émotionnel durable.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Prendre rendez-vous</a>
+      <a href="#services" class="btn-secondary">Mes services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Années d'expérience</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Patients accompagnés</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Spécialités</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="brain-wrap">
+      <div class="brain-ring"></div>
+      <div class="brain-ring"></div>
+      <div class="brain-ring"></div>
+      <div class="brain-svg-container">
+        <div class="brain-glow"></div>
+        <!-- Elegant brain SVG illustration -->
+        <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation: float 5s ease-in-out infinite;">
+          <defs>
+            <radialGradient id="brainGrad" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#ddeef8"/>
+              <stop offset="100%" stop-color="#c2dff2"/>
+            </radialGradient>
+            <radialGradient id="pinkGrad" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#f7d6df"/>
+              <stop offset="100%" stop-color="#e8a0b4" stop-opacity="0.7"/>
+            </radialGradient>
+          </defs>
+          <!-- Left hemisphere -->
+          <path d="M108 48 C78 44, 46 58, 38 82 C28 112, 36 140, 52 158 C64 170, 82 176, 98 170 C106 168, 110 162, 110 155 L110 60 C110 53, 109 49, 108 48Z" fill="url(#brainGrad)" stroke="#5b9ec9" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Right hemisphere -->
+          <path d="M112 48 C142 44, 174 58, 182 82 C192 112, 184 140, 168 158 C156 170, 138 176, 122 170 C114 168, 110 162, 110 155 L110 60 C110 53, 111 49, 112 48Z" fill="url(#pinkGrad)" stroke="#e8a0b4" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Corpus callosum -->
+          <path d="M98 155 C100 165, 106 170, 110 170 C114 170, 120 165, 122 155" fill="none" stroke="#5b9ec9" stroke-width="1.5"/>
+          <!-- Left hemisphere folds -->
+          <path d="M60 80 C62 74, 70 70, 78 72" fill="none" stroke="#2d6a9f" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M48 100 C52 90, 60 86, 70 88" fill="none" stroke="#2d6a9f" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M44 122 C50 112, 60 108, 72 112" fill="none" stroke="#2d6a9f" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M50 142 C58 132, 70 130, 80 136" fill="none" stroke="#2d6a9f" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M70 78 C74 68, 84 65, 94 68" fill="none" stroke="#2d6a9f" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+          <path d="M66 100 C72 92, 82 90, 90 94" fill="none" stroke="#2d6a9f" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+          <path d="M62 120 C68 112, 78 110, 88 115" fill="none" stroke="#2d6a9f" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+          <!-- Right hemisphere folds -->
+          <path d="M160 80 C158 74, 150 70, 142 72" fill="none" stroke="#c0677f" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M172 100 C168 90, 160 86, 150 88" fill="none" stroke="#c0677f" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M176 122 C170 112, 160 108, 148 112" fill="none" stroke="#c0677f" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M170 142 C162 132, 150 130, 140 136" fill="none" stroke="#c0677f" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M150 78 C146 68, 136 65, 126 68" fill="none" stroke="#c0677f" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+          <path d="M154 100 C148 92, 138 90, 130 94" fill="none" stroke="#c0677f" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+          <path d="M158 120 C152 112, 142 110, 132 115" fill="none" stroke="#c0677f" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+          <!-- Stem -->
+          <path d="M104 170 C102 180, 102 188, 105 194 C107 198, 113 198, 115 194 C118 188, 118 180, 116 170" fill="#c2dff2" stroke="#5b9ec9" stroke-width="1.2"/>
+          <!-- Subtle dots / synapse nodes -->
+          <circle cx="72" cy="95" r="3" fill="#2d6a9f" opacity="0.2"/>
+          <circle cx="85" cy="118" r="2.5" fill="#2d6a9f" opacity="0.2"/>
+          <circle cx="60" cy="130" r="2" fill="#2d6a9f" opacity="0.15"/>
+          <circle cx="148" cy="95" r="3" fill="#c0677f" opacity="0.2"/>
+          <circle cx="135" cy="118" r="2.5" fill="#c0677f" opacity="0.2"/>
+          <circle cx="160" cy="130" r="2" fill="#c0677f" opacity="0.15"/>
+        </svg>
+      </div>
+      <!-- Floating petals -->
+      <svg style="position:absolute;top:8%;left:5%;animation:float 6s ease-in-out 1s infinite;opacity:0.55" width="36" height="36" viewBox="0 0 36 36">
+        <ellipse cx="18" cy="18" rx="8" ry="16" fill="#f7d6df" transform="rotate(20 18 18)"/>
+        <ellipse cx="18" cy="18" rx="8" ry="16" fill="#e8a0b4" opacity="0.5" transform="rotate(80 18 18)"/>
+      </svg>
+      <svg style="position:absolute;bottom:12%;right:8%;animation:float 7s ease-in-out 0.5s infinite;opacity:0.45" width="28" height="28" viewBox="0 0 28 28">
+        <circle cx="14" cy="14" r="10" fill="none" stroke="#5b9ec9" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="4" fill="#ddeef8"/>
+      </svg>
+      <svg style="position:absolute;top:55%;left:4%;animation:float 5.5s ease-in-out 2s infinite;opacity:0.4" width="22" height="22" viewBox="0 0 22 22">
+        <polygon points="11,2 14,9 22,9 16,14 18,22 11,17 4,22 6,14 0,9 8,9" fill="#f7d6df"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="about-card-inner">
+          <div class="about-icon">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+              <rect width="44" height="44" rx="12" fill="#ddeef8"/>
+              <path d="M22 10 C16 10, 10 15, 10 21 C10 29, 16 34, 22 34 C28 34, 34 29, 34 21 C34 15, 28 10, 22 10Z" fill="none" stroke="#2d6a9f" stroke-width="1.5"/>
+              <path d="M16 21 C17 18, 20 16, 22 16 C24 16, 27 18, 28 21" fill="none" stroke="#2d6a9f" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="22" cy="24" r="2" fill="#2d6a9f"/>
+            </svg>
+          </div>
+          <h3 class="about-card-title">Formation &amp; Diplômes</h3>
+          <div class="credentials">
+            <div class="cred-item"><span class="cred-dot"></span>Master en Psychologie Clinique — Université Hassan II</div>
+            <div class="cred-item"><span class="cred-dot"></span>Formation en Thérapie Cognitivo-Comportementale (TCC)</div>
+            <div class="cred-item"><span class="cred-dot"></span>Certification en Psychothérapie Systémique</div>
+            <div class="cred-item"><span class="cred-dot"></span>Membre de l'Association Marocaine de Psychologie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">À propos</span>
+      <h2>Un accompagnement <em>humain</em> et bienveillant</h2>
+      <p>Psychologue clinicienne diplômée avec plus de dix ans d'expérience, je vous accueille dans un espace de confiance et de bienveillance absolue, à Casablanca.</p>
+      <p>Mon approche intégrative combine les thérapies cognitivo-comportementales, l'approche systémique et les techniques de pleine conscience pour vous offrir un suivi sur mesure, adapté à votre réalité.</p>
+      <p>Je crois profondément que chaque être humain porte en lui les ressources nécessaires pour évoluer. Mon rôle est de vous accompagner dans cette découverte.</p>
+      <div class="values-grid">
+        <div class="value-chip">Bienveillance</div>
+        <div class="value-chip">Confidentialité</div>
+        <div class="value-chip">Écoute active</div>
+        <div class="value-chip">Sans jugement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <span class="section-tag">Services</span>
+    <h2>Des soins <em>adaptés</em> à chaque besoin</h2>
+    <p>Je propose des suivis individualisés pour les enfants, les adolescents, les adultes et les couples, en séance individuelle ou en thérapie de groupe.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon blue">🧠</div>
+      <h3 class="service-title">Thérapie Individuelle</h3>
+      <p class="service-desc">Un espace privé pour explorer vos émotions, surmonter l'anxiété, la dépression, les traumas ou simplement mieux vous comprendre.</p>
+      <div class="service-tags">
+        <span class="service-tag">Anxiété</span>
+        <span class="service-tag">Dépression</span>
+        <span class="service-tag">Trauma</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon pink">💑</div>
+      <h3 class="service-title">Thérapie de Couple</h3>
+      <p class="service-desc">Retrouver la communication, reconstruire la confiance et renforcer le lien affectif à travers un accompagnement dédié au couple.</p>
+      <div class="service-tags">
+        <span class="service-tag">Communication</span>
+        <span class="service-tag">Conflits</span>
+        <span class="service-tag">Intimité</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon blue">🌱</div>
+      <h3 class="service-title">Accompagnement Adolescents</h3>
+      <p class="service-desc">Un soutien bienveillant pour les jeunes traversant des périodes de crise identitaire, difficultés scolaires ou relationnelles.</p>
+      <div class="service-tags">
+        <span class="service-tag">Identité</span>
+        <span class="service-tag">Scolaire</span>
+        <span class="service-tag">Relations</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon pink">🧒</div>
+      <h3 class="service-title">Psychologie Infantile</h3>
+      <p class="service-desc">Évaluation et accompagnement des troubles du développement, difficultés comportementales ou émotionnelles chez l'enfant.</p>
+      <div class="service-tags">
+        <span class="service-tag">Développement</span>
+        <span class="service-tag">Comportement</span>
+        <span class="service-tag">Émotions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="approach-inner">
+    <span class="section-tag">Mon Approche</span>
+    <h2>La thérapie comme <em>chemin</em><br>vers soi</h2>
+    <div class="approach-grid reveal">
+      <div class="approach-left">
+        <p>Mon approche est intégrative et humaniste. Je m'adapte à chaque personne en combinant différentes méthodes thérapeutiques selon vos besoins spécifiques et vos objectifs.</p>
+        <p>Je travaille principalement avec les thérapies cognitivo-comportementales (TCC), la thérapie d'acceptation et d'engagement (ACT), l'approche systémique et les techniques de mindfulness.</p>
+        <div class="approach-quote">
+          <p>"Le plus grand voyage est celui qui mène à la connaissance de soi."</p>
+        </div>
+      </div>
+      <div class="approach-steps">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Première consultation</h4>
+            <p>Un entretien d'évaluation pour comprendre votre situation, vos attentes et définir ensemble vos objectifs thérapeutiques.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Plan thérapeutique personnalisé</h4>
+            <p>Élaboration d'un suivi sur mesure, adapté à votre rythme et à vos besoins spécifiques.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Séances régulières</h4>
+            <p>Des séances de 50 minutes dans un cadre sécurisé, bienveillant et totalement confidentiel.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Suivi et évolution</h4>
+            <p>Évaluation régulière des progrès et ajustement du suivi selon votre évolution.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div style="text-align:center; max-width: 540px; margin: 0 auto;">
+      <span class="section-tag">Contact</span>
+      <h2>Prenez rendez-vous</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <p>N'hésitez pas à me contacter pour toute question ou pour prendre rendez-vous. Je vous répondrai dans les meilleurs délais.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <small>Téléphone</small>
+              <strong>+212 6 00 00 00 00</strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <small>Email</small>
+              <strong>faouzia.elamrani@gmail.com</strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <small>Cabinet</small>
+              <strong>Casablanca, Maroc</strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <small>Horaires</small>
+              <strong>Lun–Sam · 9h – 19h</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Prénom & Nom</label>
+            <input type="text" id="name" placeholder="Votre nom complet" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" placeholder="+212 6 00 000 000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="votre@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="service">Service souhaité</label>
+          <select id="service">
+            <option value="">Sélectionner un service</option>
+            <option>Thérapie individuelle</option>
+            <option>Thérapie de couple</option>
+            <option>Accompagnement adolescent</option>
+            <option>Psychologie infantile</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Décrivez brièvement votre demande..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Envoyer ma demande →</button>
+        <div id="form-success" style="display:none;text-align:center;color:#2d6a9f;font-size:0.9rem;padding:0.8rem;background:var(--blue-pale);border-radius:0.75rem;">
+          ✓ Votre message a été envoyé. Je vous répondrai bientôt.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Faouzia El Amrani</div>
+  <span class="footer-copy">© 2024 · Psychologue Clinicienne · Casablanca</span>
+  <div class="footer-links">
+    <a href="#hero">Accueil</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('open');
+  }
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Envoi en cours…';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('form-success').style.display = 'block';
+      btn.style.display = 'none';
+      e.target.reset();
+    }, 1200);
+  }
+</script>
+</body>
+</html>
